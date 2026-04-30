@@ -121,14 +121,6 @@
         </xsd:complexType>
       </xsd:element>
 
-      <!-- Fault Type -->
-      <xsd:complexType name="FaultType">
-        <xsd:sequence>
-          <xsd:element name="code" type="xsd:string"/>
-          <xsd:element name="message" type="xsd:string"/>
-        </xsd:sequence>
-      </xsd:complexType>
-
     </xsd:schema>
   </types>
 
@@ -145,9 +137,6 @@
   </message>
   <message name="GetOrderDetailsOutput">
     <part element="tns:GetOrderDetailsResponse" name="parameters"/>
-  </message>
-  <message name="GetOrderDetailsFault">
-    <part element="tns:FaultType" name="fault"/>
   </message>
 
   <message name="UpdateDeliveryStatusInput">
@@ -173,7 +162,6 @@
     <operation name="GetOrderDetails">
       <input message="tns:GetOrderDetailsInput"/>
       <output message="tns:GetOrderDetailsOutput"/>
-      <fault message="tns:GetOrderDetailsFault" name="OrderNotFound"/>
     </operation>
     <operation name="UpdateDeliveryStatus">
       <input message="tns:UpdateDeliveryStatusInput"/>
@@ -207,9 +195,6 @@
       <output>
         <soap:body use="literal"/>
       </output>
-      <fault name="OrderNotFound">
-        <soap:fault use="literal"/>
-      </fault>
     </operation>
 
     <operation name="UpdateDeliveryStatus">
