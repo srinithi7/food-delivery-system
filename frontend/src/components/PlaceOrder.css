@@ -1,0 +1,143 @@
+.place-order {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.order-form-card {
+  background: var(--bg-card);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  animation: fadeIn 0.5s ease;
+}
+
+.form-header {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  padding: 24px 32px;
+  color: white;
+}
+
+.form-header h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.order-form-card form {
+  padding: 32px;
+}
+
+.food-item-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+
+.item-input {
+  flex: 2;
+}
+
+.qty-input {
+  flex: 0 0 80px;
+}
+
+.price-input {
+  flex: 0 0 100px;
+}
+
+.remove-item-btn {
+  background: var(--danger);
+  color: white;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s ease;
+}
+
+.remove-item-btn:hover:not(:disabled) {
+  background: #c0392b;
+}
+
+.remove-item-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.add-item-btn {
+  background: transparent;
+  color: var(--primary);
+  border: 2px dashed var(--primary);
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.add-item-btn:hover {
+  background: rgba(232, 73, 15, 0.1);
+}
+
+.total-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background: var(--bg-main);
+  border-radius: 8px;
+  margin: 24px 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.total-amount {
+  color: var(--primary);
+  font-size: 24px;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid white;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-right: 8px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 768px) {
+  .food-item-row {
+    flex-wrap: wrap;
+  }
+  
+  .item-input {
+    flex: 1 1 100%;
+  }
+  
+  .qty-input, .price-input {
+    flex: 1;
+  }
+}
