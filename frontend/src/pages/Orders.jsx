@@ -15,7 +15,7 @@ function Orders() {
   const fetchOrders = useCallback(async () => {
     try {
       const data = await getAllOrders();
-      setOrders(data);
+      setOrders(Array.isArray(data) ? data : data.orders || data.data || []);
     } catch (error) {
       console.error('Failed to fetch orders:', error);
     } finally {
@@ -37,7 +37,7 @@ function Orders() {
     fetchOrders();
   };
 
-  const filteredOrders = orders.filter(order => {
+  const filteredOrders = (orders || []).filter(order => {
     const matchesSearch = order.customerName.toLowerCase().includes(search.toLowerCase()) ||
                          order.restaurantName.toLowerCase().includes(search.toLowerCase());
     

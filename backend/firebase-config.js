@@ -22,6 +22,7 @@ function initFirebase() {
   }
 
   firestore = admin.firestore();
+  firestore.settings({ ignoreUndefinedProperties: true });
   return firestore;
 }
 

@@ -16,7 +16,7 @@ const {
  */
 router.post('/', (req, res) => {
   const timestamp = new Date().toISOString();
-  const { customerName, restaurantName, foodItems, totalAmount } = req.body;
+  const { customerName, restaurantName, foodItems, totalAmount, deliveryAddress } = req.body;
 
   // Validate required fields
   const missingFields = [];
@@ -55,7 +55,7 @@ router.post('/', (req, res) => {
     });
   }
 
-  const newOrder = createOrder({ customerName, restaurantName, foodItems, totalAmount });
+  const newOrder = createOrder({ customerName, restaurantName, foodItems, totalAmount, deliveryAddress });
   res.status(201).json(newOrder);
 });
 

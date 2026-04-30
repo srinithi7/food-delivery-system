@@ -61,6 +61,17 @@ function buildSOAPFault(code, message) {
 
 function startSoapServer(port = PORT) {
   const server = http.createServer(async (req, res) => {
+    // CORS headers
+    res.setHeader('Access-Control-Allow-Origin', 'http://localhost:5173');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, SOAPAction');
+    
+    // Handle preflight requests
+    if (req.method === 'OPTIONS') {
+      res.writeHead(200);
+      return res.end();
+    }
+    
     if (req.method !== 'POST') {
       res.writeHead(200, { 'Content-Type': 'text/xml' });
       return res.end(buildSOAPResponse('<GetWSDL><![CDATA[WSDL at /soap/FoodDeliveryService?wsdl]]></GetWSDL>'));
