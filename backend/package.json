@@ -1,0 +1,20 @@
+{
+  "name": "food-delivery-backend",
+  "version": "1.0.0",
+  "description": "Backend API for Food Delivery System with REST and SOAP services",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "uuid": "^9.0.0",
+    "strong-soap": "^4.0.2",
+    "body-parser": "^1.20.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions name="FoodDeliveryService"
+             targetNamespace="http://www.fooddelivery.com/wsdl"
+             xmlns:tns="http://www.fooddelivery.com/wsdl"
+             xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+             xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+             xmlns="http://schemas.xmlsoap.org/wsdl/">
+
+  <!-- Types Definition -->
+  <types>
+    <xsd:schema targetNamespace="http://www.fooddelivery.com/wsdl"
+                xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+      <!-- Food Item Type -->
+      <xsd:complexType name="FoodItem">
+        <xsd:sequence>
+          <xsd:element name="name" type="xsd:string"/>
+          <xsd:element name="qty" type="xsd:int"/>
+          <xsd:element name="price" type="xsd:decimal"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <!-- Array of Food Items -->
+      <xsd:complexType name="FoodItems">
+        <xsd:sequence>
+          <xsd:element name="item" type="tns:FoodItem" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <!-- Order Type -->
+      <xsd:complexType name="Order">
+        <xsd:sequence>
+          <xsd:element name="id" type="xsd:string"/>
+          <xsd:element name="customerName" type="xsd:string"/>
+          <xsd:element name="restaurantName" type="xsd:string"/>
+          <xsd:element name="foodItems" type="tns:FoodItems"/>
+          <xsd:element name="totalAmount" type="xsd:decimal"/>
+          <xsd:element name="deliveryStatus" type="xsd:string"/>
+          <xsd:element name="createdAt" type="xsd:string"/>
+          <xsd:element name="updatedAt" type="xsd:string"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <!-- PlaceOrder Request -->
+      <xsd:element name="PlaceOrderRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="customerName" type="xsd:string"/>
+            <xsd:element name="restaurantName" type="xsd:string"/>
+            <xsd:element name="foodItemsXML" type="xsd:string"/>
+            <xsd:element name="totalAmount" type="xsd:decimal"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <!-- PlaceOrder Response -->
+      <xsd:element name="PlaceOrderResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="orderId" type="xsd:string"/>
+            <xsd:element name="status" type="xsd:string"/>
+            <xsd:element name="message" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <!-- GetOrderDetails Request -->
+      <xsd:element name="GetOrderDetailsRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="orderId" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <!-- GetOrderDetails Response -->
+      <xsd:element name="GetOrderDetailsResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="order" type="tns:Order"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <!-- UpdateDeliveryStatus Request -->
+      <xsd:element name="UpdateDeliveryStatusRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="orderId" type="xsd:string"/>
+            <xsd:element name="newStatus" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <!-- UpdateDeliveryStatus Response -->
+      <xsd:element name="UpdateDeliveryStatusResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="success" type="xsd:boolean"/>
+            <xsd:element name="message" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <!-- CancelOrder Request -->
+      <xsd:element name="CancelOrderRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="orderId" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <!-- CancelOrder Response -->
+      <xsd:element name="CancelOrderResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="success" type="xsd:boolean"/>
+            <xsd:element name="message" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <!-- Fault Type -->
+      <xsd:complexType name="FaultType">
+        <xsd:sequence>
+          <xsd:element name="code" type="xsd:string"/>
+          <xsd:element name="message" type="xsd:string"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+    </xsd:schema>
+  </types>
+
+  <!-- Messages -->
+  <message name="PlaceOrderInput">
+    <part element="tns:PlaceOrderRequest" name="parameters"/>
+  </message>
+  <message name="PlaceOrderOutput">
+    <part element="tns:PlaceOrderResponse" name="parameters"/>
+  </message>
+
+  <message name="GetOrderDetailsInput">
+    <part element="tns:GetOrderDetailsRequest" name="parameters"/>
+  </message>
+  <message name="GetOrderDetailsOutput">
+    <part element="tns:GetOrderDetailsResponse" name="parameters"/>
+  </message>
+  <message name="GetOrderDetailsFault">
+    <part element="tns:FaultType" name="fault"/>
+  </message>
+
+  <message name="UpdateDeliveryStatusInput">
+    <part element="tns:UpdateDeliveryStatusRequest" name="parameters"/>
+  </message>
+  <message name="UpdateDeliveryStatusOutput">
+    <part element="tns:UpdateDeliveryStatusResponse" name="parameters"/>
+  </message>
+
+  <message name="CancelOrderInput">
+    <part element="tns:CancelOrderRequest" name="parameters"/>
+  </message>
+  <message name="CancelOrderOutput">
+    <part element="tns:CancelOrderResponse" name="parameters"/>
+  </message>
+
+  <!-- Port Type (Interface) -->
+  <portType name="FoodDeliveryPortType">
+    <operation name="PlaceOrder">
+      <input message="tns:PlaceOrderInput"/>
+      <output message="tns:PlaceOrderOutput"/>
+    </operation>
+    <operation name="GetOrderDetails">
+      <input message="tns:GetOrderDetailsInput"/>
+      <output message="tns:GetOrderDetailsOutput"/>
+      <fault message="tns:GetOrderDetailsFault" name="OrderNotFound"/>
+    </operation>
+    <operation name="UpdateDeliveryStatus">
+      <input message="tns:UpdateDeliveryStatusInput"/>
+      <output message="tns:UpdateDeliveryStatusOutput"/>
+    </operation>
+    <operation name="CancelOrder">
+      <input message="tns:CancelOrderInput"/>
+      <output message="tns:CancelOrderOutput"/>
+    </operation>
+  </portType>
+
+  <!-- Binding (SOAP 1.1) -->
+  <binding name="FoodDeliveryBinding" type="tns:FoodDeliveryPortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+
+    <operation name="PlaceOrder">
+      <soap:operation soapAction="http://www.fooddelivery.com/wsdl/PlaceOrder"/>
+      <input>
+        <soap:body use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal"/>
+      </output>
+    </operation>
+
+    <operation name="GetOrderDetails">
+      <soap:operation soapAction="http://www.fooddelivery.com/wsdl/GetOrderDetails"/>
+      <input>
+        <soap:body use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal"/>
+      </output>
+      <fault name="OrderNotFound">
+        <soap:fault use="literal"/>
+      </fault>
+    </operation>
+
+    <operation name="UpdateDeliveryStatus">
+      <soap:operation soapAction="http://www.fooddelivery.com/wsdl/UpdateDeliveryStatus"/>
+      <input>
+        <soap:body use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal"/>
+      </output>
+    </operation>
+
+    <operation name="CancelOrder">
+      <soap:operation soapAction="http://www.fooddelivery.com/wsdl/CancelOrder"/>
+      <input>
+        <soap:body use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal"/>
+      </output>
+    </operation>
+  </binding>
+
+  <!-- Service -->
+  <service name="FoodDeliveryService">
+    <port name="FoodDeliveryPort" binding="tns:FoodDeliveryBinding">
+      <soap:address location="http://localhost:8000/soap/FoodDeliveryService"/>
+    </port>
+  </service>
+
+</definitions>
