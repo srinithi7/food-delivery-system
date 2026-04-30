@@ -112,6 +112,13 @@ cd backend
 npm install
 ```
 
+### Step 3: Setup Firebase
+1. Go to [Firebase Console](https://console.firebase.google.com/)
+2. Create a new project
+3. Go to Project Settings → Service Accounts
+4. Generate a new private key and download the JSON file
+5. Place the file as `backend/service-account-key.json`
+
 ### Step 3: Install Frontend Dependencies
 ```bash
 cd ../frontend
