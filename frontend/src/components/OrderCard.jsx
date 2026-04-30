@@ -1,4 +1,5 @@
-import { updateOrderStatus, cancelOrder } from '../api/orderApi';
+import UpdateStatus from './UpdateStatus';
+import CancelOrder from './CancelOrder';
 import './OrderCard.css';
 
 const STATUS_COLORS = {
@@ -11,27 +12,6 @@ const STATUS_COLORS = {
 };
 
 function OrderCard({ order, onUpdate }) {
-  const handleStatusUpdate = async (newStatus) => {
-    try {
-      await updateOrderStatus(order.id, newStatus);
-      onUpdate();
-    } catch (error) {
-      alert(error.error || 'Failed to update status');
-    }
-  };
-
-  const handleCancel = async () => {
-    if (!window.confirm('Are you sure you want to cancel this order?')) return;
-    try {
-      await cancelOrder(order.id);
-      onUpdate();
-    } catch (error) {
-      alert(error.error || 'Failed to cancel order');
-    }
-  };
-
-  const canCancel = !['Delivered', 'Cancelled'].includes(order.deliveryStatus);
-
   return (
     <div className="order-card card-hover">
       <div className="order-header">
@@ -59,28 +39,16 @@ function OrderCard({ order, onUpdate }) {
       </div>
 
       <div className="order-footer">
-        <div className="status-update">
-          <select
-            className="form-input status-select"
-            defaultValue=""
-            onChange={(e) => {
-              if (e.target.value) handleStatusUpdate(e.target.value);
-            }}
-          >
-            <option value="" disabled>Update Status</option>
-            <option value="Pending">Pending</option>
-            <option value="Confirmed">Confirmed</option>
-            <option value="Preparing">Preparing</option>
-            <option value="Out for Delivery">Out for Delivery</option>
-            <option value="Delivered">Delivered</option>
-            <option value="Cancelled">Cancelled</option>
-          </select>
-        </div>
-        {canCancel && (
-          <button className="btn btn-danger cancel-btn" onClick={handleCancel}>
-            Cancel Order
-          </button>
-        )}
+        <UpdateStatus
+          orderId={order.id}
+          currentStatus={order.deliveryStatus}
+          onUpdate={onUpdate}
+        />
+        <CancelOrder
+          orderId={order.id}
+          deliveryStatus={order.deliveryStatus}
+          onCancel={onUpdate}
+        />
       </div>
 
       <div className="order-dates">
