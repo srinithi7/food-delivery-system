@@ -1,4 +1,4 @@
-# 🍕 FoodExpress - Online Food Delivery System
+# 🍕FoodExpress - Online Food Delivery System
 
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat&logo=node.js&logoColor=white)
 ![React](https://img.shields.io/badge/React-61DAFB?style=flat&logo=react&logoColor=black)
@@ -6,7 +6,7 @@
 
 A complete Online Food Delivery System built as a college assignment project. Features a beautiful custom UI with warm food-themed colors and both REST and SOAP APIs.
 
-## 📋 Table of Contents
+## Table of Contents
 
 - [Architecture](#architecture)
 - [Tech Stack](#tech-stack)
@@ -17,7 +17,7 @@ A complete Online Food Delivery System built as a college assignment project. Fe
 - [Testing](#testing)
 - [Screenshots](#screenshots)
 
-## 🏗 Architecture
+## Architecture
 
 ```
 ┌──────────────────────────────────────────────────────────┐
@@ -57,7 +57,7 @@ A complete Online Food Delivery System built as a college assignment project. Fe
 | Testing | Postman Collection |
 | Database | In-memory Array |
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 food-delivery-system/
@@ -201,7 +201,7 @@ Content-Type: application/json
 | 503 | "Restaurant is currently unavailable" | Restaurant name contains "CLOSED" |
 | 402 | "Payment declined" | Total amount > 9999 |
 
-## 🧼 SOAP Operations
+##  SOAP Operations
 
 | Operation | Description | Input | Output |
 |-----------|-------------|-------|--------|
@@ -220,7 +220,7 @@ http://localhost:8000/soap/FoodDeliveryService
 http://localhost:8000/soap/FoodDeliveryService?wsdl
 ```
 
-## 🧪 Testing
+## Testing
 
 ### Postman
 1. Import the collection from `postman/FoodDelivery_Collection.json`
@@ -244,7 +244,7 @@ http://localhost:8000/soap/FoodDeliveryService?wsdl
 2. Use WSDL: `http://localhost:8000/soap/FoodDeliveryService?wsdl`
 3. Test all four operations
 
-## 🎨 UI Features
+##  UI Features
 
 - **Custom Design**: Beautiful food-themed UI with warm colors
 - **Color Palette**:
@@ -257,7 +257,7 @@ http://localhost:8000/soap/FoodDeliveryService?wsdl
 - **Loading States**: Skeleton loaders and spinners
 - **API Status Indicator**: Real-time backend connection status
 
-## 📸 Screenshots
+## Screenshots
 
 > Add your screenshots here:
 > - Home page with hero section
@@ -266,13 +266,13 @@ http://localhost:8000/soap/FoodDeliveryService?wsdl
 > - SOAP Demo page
 > - Mobile responsive views
 
-## 👨‍🎓 Student Information
+## Student Information
 
-**Name**: [Your Name]  
-**Register Number**: [Your Register Number]  
-**Course**: [Course Name]  
-**Institution**: [Institution Name]
+**Name**: Srinithi J  
+**Register Number**: 25MX124  
+**Course**: MCA  
+**Institution**: PSG College of Technology
 
 ---
 
-Made with ❤️ for college assignment
+Made with ❤️ by Srinithi
